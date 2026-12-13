@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA STUDIO",
+  "description": "Creative technology studio specializing in bespoke website design, full-stack engineering, luxury e-commerce, real-time 3D WebGL portals, and motion-driven digital experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

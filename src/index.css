@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-black: #08090B;
+  --color-titanium: #555D66;
+  --color-ice-silver: #AEB8C2;
+  --color-graphite-teal: #1C292A;
+  --color-muted-teal: #438A86;
+  --color-ice-white: #E2EFEB;
+  --color-surface: #08090B;
+  --color-on-surface: #E2EFEB;
+  --color-surface-container-low: #111E1F;
+  --color-surface-container: #1C292A;
+  --color-on-surface-variant: #AEB8C2;
+  --color-primary: #438A86;
+  --color-on-primary: #08090B;
+  --color-secondary: #1C292A;
+  --color-on-secondary: #E2EFEB;
+  --color-outline: #555D66;
+  --color-outline-variant: #263334;
+
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-headline: "Bodoni Moda", Georgia, serif;
+  --font-title: "Raleway", system-ui, sans-serif;
+  --font-body: "Raleway", system-ui, sans-serif;
+  --font-label: "Raleway", system-ui, sans-serif;
+
+  --ease-state-change: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: #08090B;
+    color: #E2EFEB;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #08090B;
+    color: #E2EFEB;
+    overflow-x: clip;
+  }
+
+  /* Custom architectural scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #08090B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #263334;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #438A86;
+  }
+}
+
+@keyframes portalBreath {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.portal-breath {
+  animation: portalBreath 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .portal-breath {
+    animation: none;
+  }
+}

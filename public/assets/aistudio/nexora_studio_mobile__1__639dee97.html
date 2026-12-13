@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA STUDIO — Mobile Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="51229db2d7b9c8f3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-black': '#08090B',
+        'titanium': '#555D66',
+        'ice-silver': '#AEB8C2',
+        'graphite-teal': '#1C292A',
+        'muted-teal': '#438A86',
+        'ice-white': '#E2EFEB',
+        'surface': '#08090B',
+        'on-surface': '#E2EFEB',
+        'surface-container-low': '#111E1F',
+        'surface-container': '#1C292A',
+        'on-surface-variant': '#AEB8C2',
+        'primary': '#438A86',
+        'on-primary': '#08090B',
+        'secondary': '#1C292A',
+        'on-secondary': '#E2EFEB',
+        'outline': '#555D66',
+        'outline-variant': '#263334',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '112px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '600ms',
+        'media-zoom': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'media-zoom': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'media-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;family=Raleway:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes portalDepth {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .portal-breath {
+      animation: portalDepth 16s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portal-breath { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-midnight-black text-ice-white font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Architectural Header -->
+    <header class="sticky top-0 z-40 bg-midnight-black border-b border-outline-variant">
+      <div class="px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#opening" class="flex items-baseline gap-gutter-xs">
+          <span class="font-display text-title-lg text-ice-white tracking-widest uppercase">NEXORA</span>
+          <span class="font-label text-label-sm text-ice-silver uppercase">STUDIO</span>
+        </a>
+
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 bg-transparent text-ice-white border border-outline-variant rounded-none transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Immersive Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" hidden class="bg-graphite-teal border-t border-outline-variant px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <a href="#hero" class="font-headline text-headline-lg-mobile text-ice-white uppercase border-b border-outline-variant pb-gutter-sm">HOME</a>
+        <a href="#about" class="font-headline text-headline-lg-mobile text-ice-white uppercase border-b border-outline-variant pb-gutter-sm">ABOUT</a>
+        <a href="#services" class="font-headline text-headline-lg-mobile text-ice-white uppercase border-b border-outline-variant pb-gutter-sm">SERVICES</a>
+        <a href="#work" class="font-headline text-headline-lg-mobile text-ice-white uppercase border-b border-outline-variant pb-gutter-sm">WORK</a>
+        <a href="#contact" class="font-headline text-headline-lg-mobile text-ice-white uppercase border-b border-outline-variant pb-gutter-sm">CONTACT</a>
+        <a href="#contact" class="font-label text-label-lg bg-primary text-on-primary px-gutter-lg py-gutter-md text-center uppercase">START A PROJECT</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 03. SIGNATURE INTRO — LIQUID CHROME × INFINITE PORTAL -->
+      <section id="opening" class="bg-midnight-black border-b border-outline-variant py-section-sm px-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <span class="font-label text-label-sm text-ice-silver uppercase">00 — LIQUID CHROME PORTAL</span>
+            <a href="#hero" class="font-label text-label-sm text-primary uppercase">SKIP INTRO</a>
+          </div>
+
+          <div class="relative w-full aspect-square border border-outline-variant bg-midnight-black overflow-hidden flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCb_B-78bcsN_XZj93EKlCcskxGgqljSixGkvpHyQbhfT83Ldo7tG13zDv7zVu6ZRjbJDRKJukeOQkc8UBMUe8HBAQVtUq2HcvYXcPtdlb6FpT0cN9xGmY9pGQ_ToZJfoM_pDU-bCXe0loFuEkA-k6JlLfLAADXpOkec-nzANzP6xMqN6w4Phcv1bwSVl8MPbZFYM6Cqhiolie30i5pML3vo_kgE7bfLaOnYz7um7LSWhmmljsR049yfeIVWWa_" alt="Reflective liquid chrome architectural portal receding into infinite dark spatial depth" class="w-full h-full object-cover portal-breath select-none opacity-85" data-stitch-original-src="8ce251c3fc391afc===../../images/liquid_chrome_portal.jpg">
+            <div class="absolute inset-0 bg-midnight-black/45 flex flex-col items-center justify-center text-center px-gutter-md pointer-events-none">
+              <span class="font-display text-display-xl-mobile text-ice-white tracking-widest uppercase">NEXORA</span>
+              <span class="font-label text-label-sm text-ice-silver tracking-widest uppercase mt-gutter-xs">STUDIO</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <span class="font-label text-label-sm text-ice-silver uppercase">01–03 · VOID &amp; PORTAL</span>
+            <span class="font-label text-label-sm text-ice-silver uppercase text-right">04–06 · 4–6S DISSOLVE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. HERO — MOBILE ARCHITECTURAL COMPOSITION -->
+      <section id="hero" class="bg-midnight-black py-section-sm px-gutter-lg border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="relative border border-outline-variant bg-midnight-black overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-aKpN1BnC-HlspIYTgwAsHhkRok84NcBmK7DGkcNeHECtDk4jWHMk2RQX17InQdeoetPpiiu62adVl5fXblKXzV7HkaJYA_RZBFTVPjHRcwV0GTpyJOOJNQuo2U1VOJWJGRmJ7qY8ypcLohOLvW9-DUES9O8GKVyb9u4y0ncmgoI0Y9EkfHoZWy556etVV4yoeM8O0g_TV1oezCMmn-kP9GWz6u2KIE3H7Md_k2-o7jVpsaIl-Or_QVC5csSmUCM" alt="Suspended 3D liquid chrome and titanium sculpture inside a dark architectural hall" class="w-full aspect-square object-cover opacity-80" data-stitch-original-src="eb96a7f34642c187===../../images/hero_chrome_sculpture.jpg">
+            <div class="absolute inset-0 bg-midnight-black/60 p-gutter-lg flex flex-col justify-between">
+              <span class="font-label text-label-sm text-ice-silver uppercase">01 — ARCHITECTURAL WORLD</span>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl-mobile" class="font-display text-display-xl-mobile text-ice-white uppercase text-balance">WE CREATE<br>WHAT COMES NEXT.</h1>
+            </div>
+          </div>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-ice-silver text-pretty">We design and develop digital experiences that help ambitious brands move forward.</p>
+
+          <div class="flex flex-col gap-gutter-md">
+            <a href="#work" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none border border-primary uppercase">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">EXPLORE OUR WORK</span>
+            </a>
+
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center bg-transparent text-ice-white px-gutter-xl py-gutter-md rounded-none border border-titanium uppercase">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">START A PROJECT</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. EXPERIMENTAL ABOUT -->
+      <section id="about" class="bg-graphite-teal py-section-sm px-gutter-lg border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-lg">
+          <span class="font-label text-label-sm text-ice-silver uppercase">02 — EXPERIMENTAL MANIFESTO</span>
+          <h2 class="font-headline text-display-lg-mobile text-ice-white uppercase text-balance">WE THINK BEYOND<br>THE DIGITAL ORDINARY.</h2>
+
+          <div class="border border-outline-variant overflow-hidden bg-midnight-black">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBc6hsfR39Rcucl59wBsNwdE6iI4eyCmarN9-IReAI80dyTBSbmLDmDsewq4l08JGDzzfUBCR1tQ-UYKcWeavqk70mBB09l4_j3zyTV5dWNH4u7XDMBlBdvC85r3iXp8LmPXumCmWaWdpZMU5Nf8SlSXYHbnuV8rbxonU2-teKvIzlvjToC6JAW-gRwoTSSSh5UBXru1SPPWd3qUhkKV-6T4Yt_sKlS9P1NjBaW-afF0nUPMtihWGzueQdx7g" alt="Brushed titanium and dark slate architectural still life" class="w-full aspect-video object-cover" data-stitch-original-src="f81d332f90d39174===../../images/about_studio_craft.jpg">
+          </div>
+
+          <p class="font-body text-body-md text-ice-white text-pretty">
+            Nexora Studio is a creative technology studio building exceptional digital experiences for ambitious brands—uniting luxury art direction, experimental layouts, and spatial engineering.
+          </p>
+        </div>
+      </section>
+
+      <!-- 06. SERVICES — CREATIVE TECHNOLOGY -->
+      <section id="services" class="bg-midnight-black py-section-sm px-gutter-lg border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+            <span class="font-label text-label-sm text-primary uppercase">03 — CREATIVE TECHNOLOGY</span>
+            <h2 class="font-headline text-headline-lg-mobile text-ice-white uppercase">WHAT WE BRING<br>INTO EXISTENCE.</h2>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="py-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary uppercase">01 — DESIGN</span>
+              <h3 class="font-headline text-headline-lg-mobile text-ice-white uppercase">WEBSITE DESIGN</h3>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">Experimental editorial compositions and bespoke visual systems.</p>
+            </div>
+
+            <div class="py-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary uppercase">02 — ENGINEERING</span>
+              <h3 class="font-headline text-headline-lg-mobile text-ice-white uppercase">WEBSITE DEVELOPMENT</h3>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">Performance-conscious front-end and headless architectures.</p>
+            </div>
+
+            <div class="p-gutter-lg my-gutter-sm bg-graphite-teal border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-ice-silver uppercase">03 — COMMERCE</span>
+              <h3 class="font-headline text-headline-lg-mobile text-ice-white uppercase">E-COMMERCE EXPERIENCES</h3>
+              <p class="font-body text-body-sm text-ice-white text-pretty">Luxury storefronts where storytelling meets frictionless checkout.</p>
+            </div>
+
+            <div class="py-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary uppercase">04 — SPATIAL WEB</span>
+              <h3 class="font-headline text-headline-lg-mobile text-ice-white uppercase">3D &amp; INTERACTIVE EXPERIENCES</h3>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">Dimensional portals, WebGL environments, and real-time shaders.</p>
+            </div>
+
+            <div class="py-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary uppercase">05 — CHOREOGRAPHY</span>
+              <h3 class="font-headline text-headline-lg-mobile text-ice-white uppercase">MOTION &amp; DIGITAL EXPERIENCES</h3>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">Scroll perspective shifts and refined physical transitions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. SELECTED WORK — THREE SUPPLIED LIVE PROJECTS -->
+      <section id="work" class="bg-midnight-black py-section-sm px-gutter-lg border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+            <span class="font-label text-label-sm text-primary uppercase">04 — SELECTED WORK</span>
+            <h2 class="font-headline text-display-lg-mobile text-ice-white uppercase">SELECTED WORK.</h2>
+          </div>
+
+          <!-- PROJECT 01 — VELORA -->
+          <article class="border border-outline-variant bg-surface-container-low flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtxRFJm6v0MgmT1_HY41HOGxMRRGoA_f5XMgplzUGA9PaKlHLKutelYC3yMMlk-wptYaTptXymF4eqDt2eCKXBUdlDsUKj6eDdFy6p7FjF42faNdKxI7o7luL2sc_DI2PHVvnc3n34blc9QnpUrKk6sFH608RH9-5GNt3Al61bSM3opBdIrGsoVcfYd0FVjpGIKna5N7wvL9gCPlVN5RXTsr1c9f7MRt4bX_VTanb1kSugfOOGTTqcdxPCXoccDzgvgg" alt="VELORA live fashion website demo screenshot" class="w-full aspect-video object-cover object-top" data-stitch-original-src="e750df2ec43eda02===../../images/project_velora-1280x800.png">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-graphite-teal border border-outline-variant text-ice-white uppercase font-label text-label-sm">Fashion Website Demo</span>
+                <span class="font-label text-label-sm text-ice-silver uppercase">01</span>
+              </div>
+              <h3 class="font-headline text-headline-lg-mobile text-ice-white uppercase">VELORA</h3>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">
+                A contemporary fashion website concept focused on brand presentation, curated fashion collections and an elegant digital storefront.
+              </p>
+              <a href="https://velorafashionshow.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm self-start font-label text-label-sm text-ice-white uppercase border-b border-primary pb-gutter-xs">
+                <span>VIEW LIVE PROJECT</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 02 — FINORA NEXO -->
+          <article class="border border-outline-variant bg-graphite-teal flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC00M4kHrkhObc2z6v74p3V2NCpXkDw0-E193xz89ekEGVYcY0tGGrXHkTG8tIr9GP5zZODC9hoc2LAiFk0s7HQMGjjl0WXDqWkB_gFOPgxRWFjSWxHD6XrEk0JqkHqJgy5ken3fZhU5psw_QzLQwj4jG7gPoTHcD2Bsej5bf0_4OE2COwhSkGX3RGONbqwHcn2C1L00bk_u2q7q8xg6enQpyFwCTqhLhOgrrUB3OKtZB9kPoLlpFnhxmj38xpPsxxJ" alt="FINORA NEXO live business website demo screenshot" class="w-full aspect-video object-cover object-top" data-stitch-original-src="c353dae85628e34d===../../images/project_finora-1280x800.png">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-midnight-black border border-outline-variant text-ice-white uppercase font-label text-label-sm">Business Website Demo</span>
+                <span class="font-label text-label-sm text-ice-silver uppercase">02</span>
+              </div>
+              <h3 class="font-headline text-headline-lg-mobile text-ice-white uppercase">FINORA NEXO</h3>
+              <p class="font-body text-body-sm text-ice-white text-pretty">
+                A modern business-focused digital website concept with a professional visual presentation.
+              </p>
+              <a href="https://finoranexo.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm self-start font-label text-label-sm text-ice-white uppercase border-b border-ice-white pb-gutter-xs">
+                <span>VIEW LIVE PROJECT</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 03 — URBAN THREADS -->
+          <article class="border border-outline-variant bg-midnight-black flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMR0UUuWc4t61g0_IVRmLT2lKhPVETpmxZViOvvXHqC76dLn8sz9Q7ib99ljF7Nj11QV_mkZuj1wclGYlz43rrUrVJiJbKxRnTzf_32NWHrA8_7EJFkAoBX9JGkhG4yi92PWoGsTcdOqv54DxS97SJhKu9GGqx2ahPEfDnvR4cQTvxgkkFVDDKGmXVh33gc-ysdOdHTw8Wl6G57KiZzfbiOT9hiydMoZL0QhPJ_w0-fBg6ThjllqgUCUd7gHtF-9yw6LeiiyU0NsQ" alt="URBAN THREADS live fashion e-commerce demo screenshot" class="w-full aspect-video object-cover object-top" data-stitch-original-src="df2a60ebcb336d8b===../../images/project_urban_threads-1280x800.png">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-graphite-teal border border-outline-variant text-ice-white uppercase font-label text-label-sm">Fashion E-commerce Demo</span>
+                <span class="font-label text-label-sm text-ice-silver uppercase">03</span>
+              </div>
+              <h3 class="font-headline text-headline-lg-mobile text-ice-white uppercase">URBAN THREADS</h3>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">
+                A contemporary fashion e-commerce website demo showcasing a clothing brand&#39;s digital storefront and shopping experience.
+              </p>
+              <a href="https://urban-threads-studio-demo.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm self-start font-label text-label-sm text-primary uppercase border-b border-primary pb-gutter-xs">
+                <span>VIEW LIVE PROJECT</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 08. CINEMATIC PROCESS -->
+      <section id="process" class="bg-graphite-teal py-section-sm px-gutter-lg border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+            <span class="font-label text-label-sm text-ice-silver uppercase">05 — CINEMATIC PROCESS</span>
+            <h2 class="font-headline text-display-lg-mobile text-ice-white uppercase">FROM VISION<br>TO EXPERIENCE.</h2>
+          </div>
+
+          <div class="border-l border-outline-variant pl-gutter-lg flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-ice-white uppercase">01 — DISCOVER</span>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">Mapping brand positioning, audience intent, and architectural scope.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-ice-white uppercase">02 — DESIGN</span>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">Experimental typography, 3D material studies, and interactive prototypes.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-ice-white uppercase">03 — DEVELOP</span>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">Production engineering, storefronts, and WebGL motion choreography.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-ice-white uppercase">04 — DELIVER</span>
+              <p class="font-body text-body-sm text-ice-silver text-pretty">Cross-device verification and seamless deployment into a resilient flagship.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. CONTACT — FINAL EXPERIENCE -->
+      <section id="contact" class="bg-midnight-black py-section-sm px-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="relative border border-outline-variant bg-midnight-black overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbx-dMqDPDN-box0ii5kd53f9c_TkoGkKUAlpbNTa3JpTb78jW6EaZEisKDQX2OE8ABKOuUBEvst3drdDht3H8Z8me7q3u3e22Cz50gWCsmA9py0h9k9mx-9oWcPio05BSX7snSgmF4dBRs_cwBZZgRz9WWcpQN3CYrcGtT-RGwBTbCF1ucFPfX9uiH5_IGYpTbY2fhcvwgDujsrsZe5MqOiq0lUkre9gRT9tzka2JkMMcsFNPneZlhY7X1QpwIwCF7Q" alt="Sculptural liquid titanium ribbon emerging from darkness" class="w-full aspect-video object-cover opacity-65" data-stitch-original-src="6c32bb34bf0b9771===../../images/contact_chrome_sculpture.jpg">
+            <div class="absolute inset-0 bg-midnight-black/60 p-gutter-lg flex flex-col justify-between">
+              <span class="font-label text-label-sm text-ice-silver uppercase">06 — FINAL EXPERIENCE</span>
+              <h2 class="font-headline text-display-xl-mobile text-ice-white uppercase text-balance">LET&#39;S CREATE<br>WHAT&#39;S NEXT.</h2>
+            </div>
+          </div>
+
+          <p class="font-body text-body-md text-ice-silver text-pretty">
+            Have an ambitious idea? Let&#39;s turn it into an exceptional digital experience.
+          </p>
+
+          <a href="mailto:inquiries@nexorastudio.placeholder" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none border border-primary uppercase">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">START A PROJECT</span>
+          </a>
+
+          <div class="pt-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-ice-silver uppercase">NEW BUSINESS</span>
+              <span class="font-body text-body-sm text-ice-white">[ studio@domain.placeholder ]</span>
+            </div>
+            <div class="flex flex-wrap gap-gutter-md">
+              <a href="#contact" class="font-label text-label-sm text-ice-silver uppercase">Instagram</a>
+              <a href="#contact" class="font-label text-label-sm text-ice-silver uppercase">LinkedIn</a>
+              <a href="#contact" class="font-label text-label-sm text-ice-silver uppercase">Behance</a>
+              <a href="#contact" class="font-label text-label-sm text-ice-silver uppercase">X</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-midnight-black border-t border-outline-variant py-gutter-lg px-gutter-lg flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm text-ice-silver uppercase">NEXORA STUDIO</span>
+      <span class="font-label text-label-sm text-ice-silver uppercase">LIQUID CHROME × INFINITE PORTAL</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (!toggle || !drawer) return;
+      toggle.addEventListener('click', function () {
+        var isOpen = !drawer.hasAttribute('hidden');
+        if (isOpen) {
+          drawer.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+        } else {
+          drawer.removeAttribute('hidden');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+      var links = drawer.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('click', function () {
+          drawer.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
